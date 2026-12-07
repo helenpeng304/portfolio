@@ -3,7 +3,7 @@
   const key = 'shike-companion-style-v1';
   const languages = {mandarin:'普通话', cantonese:'粤语', english:'English'};
   const tones = {warm:'温柔陪伴', direct:'简洁直接', playful:'轻松俏皮'};
-  let choice = {language:'mandarin', tone:'warm'};
+  let choice = {language:'english', tone:'warm'};
   try {
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
     if (saved && languages[saved.language] && tones[saved.tone]) choice = saved;
@@ -29,7 +29,7 @@
   const api = {
     onChange:null,
     get() { return {...choice}; },
-    isDefault() { return choice.language === 'mandarin' && choice.tone === 'warm'; },
+    isDefault() { return choice.language === 'english' && choice.tone === 'warm'; },
     set(field,value) {
       if (field === 'language' && languages[value]) choice.language = value;
       if (field === 'tone' && tones[value]) choice.tone = value;
@@ -45,3 +45,4 @@
   };
   window.ShikeCompanion = api;
 })();
+

@@ -1,6 +1,6 @@
 (() => {
   const requested = new URLSearchParams(location.search).get('lang');
-  const language = requested === 'en' ? 'en' : 'zh';
+  const language = requested === 'zh' ? 'zh' : 'en';
   const remembered = sessionStorage.getItem('shike-language-state');
   if (remembered) {
     try {
@@ -31,7 +31,7 @@
     }));
     const url = new URL(location.href);
     if (button.dataset.language === 'en') url.searchParams.set('lang', 'en');
-    else url.searchParams.delete('lang');
+    else url.searchParams.set('lang', 'zh');
     location.href = url.href;
   }));
   if (language !== 'en') return;
@@ -467,3 +467,4 @@
   });
   translateDocument();
 })();
+
