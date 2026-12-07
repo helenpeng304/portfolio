@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171411">
+  <meta name="description" content="食刻点餐测试：白天快捷找菜，夜间可以先与点餐伙伴聊聊。对话及菜品均为演示。">
+  <title>食刻 · 点餐测试原型</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a7659'/%3E%3Cpath d='M17 34c0 12 7 18 15 18s15-6 15-18H17Z' fill='white'/%3E%3Cpath d='M22 25c4-8 11-12 19-12' fill='none' stroke='%23ffb46b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const preview = params.get('preview');
+      const forced = preview === 'day' || preview === 'night';
+      const clockMode = () => { const hour = new Date().getHours(); return hour >= 22 || hour < 6 ? 'night' : 'day'; };
+      const mode = forced ? preview : clockMode();
+      window.SHIKE_MODE = mode;
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = 'assets/app-v4.css?v=20261027b';
+      document.head.appendChild(style);
+      if (!forced) {
+        const refresh = () => { if (clockMode() !== mode) location.reload(); };
+        setInterval(refresh, 30000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/companion-v1.css?v=20261027a">
+  <link rel="stylesheet" href="assets/english-v1.css?v=20261027a">
+  <link rel="stylesheet" href="assets/iphone-layout-v1.css?v=20261027a">
+  <link rel="stylesheet" href="assets/agent-v1.css?v=20261027b">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="desktop-intro" aria-label="原型说明">
+      <div class="brand"><span class="brand-mark">食</span><span>食刻 · SHIKE</span></div>
+      <p class="eyebrow">MEAL DECISION TEST · 02</p>
+      <h1>好好吃饭，<br><em>从此刻开始。</em></h1>
+      <p class="desktop-description">白天直接看菜，点一下伙伴就能聊。夜间先听你说说，再一起看适合此刻的选择。</p>
+      <div class="desktop-pills"><span>白天轻陪伴</span><span>夜间先聊聊</span><span>随时直接看菜</span></div>
+      <p class="desktop-disclosure">公开测试原型。参与者信息已去标识化；历史记录来自“数据分析2”，手表聚合数值来自 10/14 导出。演示菜单、商家、价格、热量、顾客评价和建议均为模拟，不会真实下单。饭点提醒不接入实时心率，也不会发送通知。</p>
+    </aside>
+    <main class="phone" aria-label="食刻点餐测试应用"><div id="app"></div></main>
+  </div>
+  <script src="assets/scenario-v4.js?v=20261027a"></script>
+  <script src="assets/companion-v1.js?v=20261027a"></script>
+  <script src="assets/i18n-v1.js?v=20261027a"></script>
+  <script>
+    const app = document.createElement('script');
+    app.src = 'assets/app-v4.js?v=20261027b';
+    app.onload = () => {
+      const agent = document.createElement('script');
+      agent.src = 'assets/agent-v1.js?v=20261027b';
+      document.body.appendChild(agent);
+    };
+    document.body.appendChild(app);
+  </script>
+</body>
+</html>

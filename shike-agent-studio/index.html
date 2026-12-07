@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171411" />
+  <meta name="description" content="食刻 AI Agent 数据工作台，呈现饮食决策、身体情境与智能体每日学习过程。" />
+  <title>食刻 · AI Agent 数据工作台</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./theme-shike-dark.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><span class="mark-leaf">✦</span></span>
+        <div><strong>食刻 <span>SHIKE</span></strong><small>Agent Studio</small></div>
+      </div>
+      <div class="workspace-switch"><span class="ws-avatar">食</span><div><strong>饮食决策工作空间</strong><small>个人研究项目 · P01</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">工作台</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>总览仪表盘</button>
+        <button class="nav-item" data-view="journey"><span class="nav-icon">↗</span>点餐过程回放</button>
+        <button class="nav-item" data-view="signals"><span class="nav-icon">⌁</span>身体与情境</button>
+        <button class="nav-item" data-view="ranking"><span class="nav-icon">◇</span>推荐决策台</button>
+        <button class="nav-item" data-view="trends"><span class="nav-icon">▥</span>长期变化</button>
+      </nav>
+      <div class="nav-label second">智能体能力</div>
+      <nav class="main-nav" aria-label="智能体导航">
+        <button class="nav-item" data-view="workflow"><span class="nav-icon">⌘</span>工作流与记忆</button>
+        <button class="nav-item" data-view="review"><span class="nav-icon">✓</span>每日复盘 <span class="nav-count">3</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="agent-state"><span class="pulse-dot"></span><div><strong>Agent 正在观察</strong><small>今天已整理 7 个饮食事件</small></div></div>
+        <button class="source-button" id="openMethod"><span>ⓘ</span> 数据口径与来源</button>
+        <div class="research-note">作品演示视图 · UTC+8</div>
+      </div>
+    </aside>
+
+    <div class="page-column">
+      <header class="topbar">
+        <div class="breadcrumb">饮食决策工作空间 <span>/</span> <strong id="breadcrumbCurrent">总览仪表盘</strong></div>
+        <div class="top-actions">
+          <span class="top-live"><i></i> 数据已同步</span>
+          <button class="icon-button" id="searchButton" aria-label="搜索">⌕</button>
+          <button class="icon-button" id="openMethodTop" aria-label="数据说明">ⓘ</button>
+          <span class="top-avatar">研</span>
+        </div>
+      </header>
+      <div class="content-layout">
+        <main class="main-content">
+          <section class="view active" id="view-overview"></section>
+          <section class="view" id="view-journey"></section>
+          <section class="view" id="view-signals"></section>
+          <section class="view" id="view-ranking"></section>
+          <section class="view" id="view-trends"></section>
+          <section class="view" id="view-workflow"></section>
+          <section class="view" id="view-review"></section>
+        </main>
+        <aside class="right-rail" aria-label="日期与事件">
+          <div class="rail-heading"><div><small>今天</small><strong id="railDate">10 月 10 日 · 星期六</strong></div><button class="rail-more" id="railInfo" aria-label="查看时间轴说明">•••</button></div>
+          <div class="calendar" id="calendar"></div>
+          <div class="rail-divider"></div>
+          <div class="rail-section-title"><strong>餐次日程</strong><span id="eventCount">7 个节点</span></div>
+          <div class="rail-timeline" id="railTimeline"></div>
+          <button class="rail-bottom-link" data-jump="journey">查看完整过程 <span>↗</span></button>
+          <div class="next-card"><div class="next-icon">✳</div><strong>明天继续了解</strong><p id="nextQuestion">她对“吃得满足”的判断，更取决于熟悉口味还是实际份量？</p><button data-jump="review">查看 Agent 补问计划 →</button></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="methodModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeMethod" aria-label="关闭">×</button>
+      <div class="eyebrow">DATA NOTE / 数据口径</div>
+      <h2 id="modalTitle">这张工作台如何组织数据</h2>
+      <p>本页是项目四的作品演示后台。10 月 5–9 日来自食刻记录与健康导出；10 月 10 日的点餐过程使用原始发生在 10 月 14 日的研究素材，按作品叙事重排日期。页面把两组资料编排为一位演示用户的连续旅程，不应当作为原始研究时间线引用。</p>
+      <p>趋势中的“决策负担”和“饮食选择稳定度”为界面样例评分，尚无足够的同条件连续实验能证明改善。原型选择与真实购买、下单商品与实际摄入分别呈现。身体信号只作为情境，不用于诊断情绪或计算食物效果。</p>
+      <div class="method-list"><span>记录数据</span><span>研究标注</span><span>界面样例评分</span></div>
+      <button class="primary-button" id="closeMethodBottom">我知道了</button>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+  <script src="./language.js"></script>
+</body>
+</html>

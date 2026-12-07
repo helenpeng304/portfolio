@@ -1,0 +1,33 @@
+/* Shared iPhone refinements for the day reminder and the original night questionnaire. */
+.header-main{min-width:0}
+.header-main .brand-mini{flex:none}
+.header-main .step-indicator{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.header-language{flex:none;min-width:44px;min-height:44px;padding:0 8px;border:1px solid #dbe9df;border-radius:999px;background:#f4faf5;color:#1e7654;font-size:12px;font-weight:800;letter-spacing:.02em}
+.reminder-view,.reminder-view *,.rhythm-card,.rhythm-card *{box-sizing:border-box}
+.reminder-view{padding-left:24px;padding-right:24px;text-align:left}
+.reminder-view h1,.reminder-view .lead{max-width:100%;overflow-wrap:anywhere}
+.reminder-card{min-width:0;padding:20px;border-radius:22px;text-align:left}
+.reminder-card label,.reminder-card h3{display:block;text-align:left;font-size:13px;line-height:1.4}
+.reminder-card label{margin:0}
+.reminder-card input{width:100%;height:48px;min-height:48px;margin:8px 0 24px;padding:0 14px;font-size:16px;line-height:normal}
+.reminder-card h3{margin:0 0 12px}
+.reminder-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.reminder-options button{width:100%;min-width:0;min-height:44px;padding:7px 4px;font-size:12px;line-height:1.25;text-align:center;white-space:normal}
+.preview-line{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;margin:24px 0 16px;padding:16px;border-radius:16px;text-align:left}
+.preview-line span{font-size:11px;line-height:1.4;color:#688474}
+.preview-line strong{font-size:25px;line-height:1.2;letter-spacing:-.02em;color:#205e42;font-variant-numeric:tabular-nums}
+.preview-line p{margin:0;color:#6f8879;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.reminder-save{display:block;width:100%;min-height:48px;text-align:center}
+.reminder-view .record-info{margin-top:16px;font-size:12px;line-height:1.6;text-align:left}
+.rhythm-card{min-width:0;padding:20px;text-align:left}
+.rhythm-card h3{line-height:1.4}
+.rhythm-card label{font-size:13px;line-height:1.45;text-align:left}
+.rhythm-card input,.rhythm-card select{width:100%;min-width:0;min-height:48px;font-size:16px;line-height:1.4}
+.rhythm-preview{min-width:0;padding:16px;margin:24px 0 16px;text-align:left}
+.rhythm-preview b{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rhythm-preview span{font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.rhythm-card .secondary{width:100%;min-height:48px;white-space:normal}
+.rhythm-card .footer-skip{min-height:44px}
+.evidence-stack p{line-height:1.6;text-align:left;overflow-wrap:anywhere}
+@media(max-width:700px){.reminder-view{padding-top:24px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}}
+@media(max-width:360px){.reminder-view{padding-left:24px;padding-right:24px}.reminder-card,.rhythm-card{padding:16px}.header-main{gap:7px}.header-main .step-indicator{font-size:10px}}

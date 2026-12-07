@@ -1,0 +1,19 @@
+/* English labels need more room on the same iPhone canvas. */
+.english-ui .status-chip{min-width:0;flex:1;max-width:none}
+.english-ui .status-chip>span:nth-child(2){min-width:0}
+.english-ui .status-chip b,.english-ui .status-chip small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.english-ui .status-chip b{font-size:13px}
+.english-ui .status-edit{min-width:67px}
+.english-ui .status-edit small{font-size:9px}
+.english-ui .food-name{min-height:0;overflow-wrap:anywhere}
+.english-ui .food-category,.english-ui .food-meta{overflow-wrap:anywhere}
+.english-ui .food-category span,.english-ui .food-meta span:last-child{white-space:normal;overflow:visible;text-overflow:clip}
+.english-ui .food-card .card-review span{white-space:normal;line-height:1.35}
+.english-ui .quick-note>div,.english-ui .detail-title>div,.english-ui .chosen-card div{min-width:0}
+.english-ui .quick-note b,.english-ui .quick-note p,.english-ui .detail-title h2,.english-ui .chosen-card b{overflow-wrap:anywhere}
+.english-ui .sheet-heading h2,.english-ui .goal-option b,.english-ui .section-number span{overflow-wrap:anywhere}
+.english-ui .sheet-footer .solid,.english-ui .footer-row .primary{white-space:normal;line-height:1.25;min-width:0}
+.english-ui .review-card p,.english-ui .mini-review p,.english-ui .chosen-review p{overflow-wrap:anywhere}
+.english-ui .reminder-options{flex-wrap:wrap}
+.english-ui .evidence summary span{white-space:normal;text-align:right}
+@media(max-width:370px){.english-ui .food-name{font-size:11px}.english-ui .status-chip b{font-size:12px}.english-ui .hero h1{font-size:22px}.english-ui .sheet-footer{padding-left:18px;padding-right:18px}}

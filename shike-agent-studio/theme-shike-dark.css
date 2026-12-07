@@ -1,0 +1,52 @@
+:root{color-scheme:dark;--bg:#171411;--surface:#28221d;--ink:#f3ede4;--muted:#aa9d8d;--line:#44392f;--green:#e8b454;--green-deep:#e8b454;--green-pale:#3b3023;--orange:#bd8242;--orange-deep:#f0c676;--orange-pale:#302820;--navy:#f3ede4;--shadow:0 10px 30px #0003}
+body,.app-shell{background:#171411;color:#f3ede4}
+.sidebar,.topbar,.right-rail{background:#211c17;border-color:#43382e}
+.brand-mark{background:#e8b454;color:#251a10}
+.brand strong,.breadcrumb strong,.page-heading h1,.panel-title,.kpi-value,.rail-heading strong,.flow-step strong,.review-row strong,.memory-row strong,.rank-card h4,.compare-row strong,.review-summary strong,.next-card strong,.agent-state strong{color:#f3ede4}
+.brand strong span,.eyebrow,.panel-link,.source-button span,.nav-item.active,.rail-bottom-link,.next-card button{color:#e8b454}
+.brand small,.workspace-switch small,.breadcrumb,.top-live,.nav-label,.page-heading p,.panel-subtitle,.kpi-top span,.kpi-card small,.chart-foot,.chart-note,.flow-step p,.rail-heading small,.rail-event p,.rail-time,.next-card p,.data-source-line,.signal-card label,.signal-card p,.caption-box,.rank-card p,.rank-reason,.outcome-item p,.review-row p,.memory-row p,.small-footer,.research-note{color:#aa9d8d}
+.workspace-switch,.icon-button,.rail-more,.lang-switch,.modal-close{background:#302820;border-color:#4b3d2d;color:#e8b454}
+.ws-avatar,.top-avatar,.nav-item.active,.nav-item:hover,.agent-state,.next-card,.review-summary,.review-index,.flow-dot,.rank-number,.memory-icon,.stage-pill span{background:#3b3023;color:#e8b454}
+.nav-item,.source-button,.chevron{color:#c7b9a7}
+.nav-count,.review-row .review-index{background:#503724;color:#f0c676}
+.pulse-dot,.top-live i,.rail-event:before{background:#e8b454;box-shadow:0 0 0 4px #59452a}
+.rail-event.orange:before{background:#bd8242;box-shadow:0 0 0 4px #4b3422}
+.main-content{background:radial-gradient(circle at 18% 0%,#292119 0,transparent 30%),#171411}
+.hero-banner{background:radial-gradient(circle at 80% 20%,#6b4d2b 0,transparent 42%),linear-gradient(110deg,#282018,#3a2b1d 64%,#5b4126);border:1px solid #6a4b29;color:#f3ede4}
+.hero-banner small,.hero-banner p{color:#ead1a3}.hero-orbit{color:#e8b454;border-color:#8b693d;background:#5c432a}
+.kpi-card,.panel,.mini-panel,.signal-card,.rank-card,.control-box,.workflow-node,.event-card,.modal{background:#28221d;border-color:#44392f;box-shadow:0 8px 22px #0002;color:#f3ede4}
+.kpi-card:after{background:#342b22}.kpi-card.orange:after{background:#503724}
+.kpi-icon,.kpi-card.orange .kpi-icon,.kpi-card .trend-up,.kpi-card .trend-neutral,.rank-score,.review-summary span{color:#e8b454}
+.ghost-button,.date-pill,.review-row button,.outline,.lang-switch button.active{background:#342b22;border-color:#594b3c;color:#e8b454}
+.primary-button{background:#e8b454;border-color:#e8b454;color:#251a10}
+.ghost-button:hover,.date-pill:hover,.review-row button:hover{border-color:#e8b454;color:#f0c676}
+.calendar-week span,.calendar-dates button,.rail-event strong{color:#c7b9a7}
+.calendar-dates button.selected{background:#e8b454!important;color:#251a10!important}
+.calendar-dates button.has-data:after{background:#e8b454}
+.calendar,.rail-timeline,.rail-heading,.compare-row,.memory-row,.review-row,.sheet-section{border-color:#43382e}
+.flow-dot.orange,.status-tag.orange{background:#503724;color:#f0c676}
+.flow-step:not(:last-child):after,.stage-pill:after{border-color:#594b3c;background:#594b3c}
+.metric-bar{background:#403329}.metric-bar i{background:linear-gradient(90deg,#c38e43,#e8b454)}
+.agent-chip,.status-tag,.status-tag.gray{background:#3b3023;color:#e8b454}
+.quote,.micro-row strong,.compare-row strong,.caption-box,.signal-card .big,.rank-card h4,.review-row strong{color:#eadbc4}
+.micro-row,.compare-row span,.outcome-item small,.review-summary p{color:#b5a99b}
+.next-card,.caption-box,.outcome-item,.review-summary,.workflow-canvas,.review-row button.done,.rank-card:first-child,.control-box select,.preview-line{background:#302820;border-color:#4a3a2a}
+.outcome-item.orange,.chosen-review{background:#3b2c1d}
+.workflow-canvas{border-color:#645039}.workflow-node:not(:last-child):after,.workflow-node .node-icon{color:#e8b454}
+.rank-number,.stage-pill span{background:#503724;color:#f0c676}
+.ranking-controls input[type=range]{accent-color:#e8b454}.control-box select{color:#f3ede4}.control-box label,.control-value{color:#d6c2a4}
+.rank-card:first-child{border-color:#a98248}.rank-reason{color:#dbb978}
+.signal-plot i,.bar-group i{background:#e8b454}.signal-plot i.hot,.bar-group i.orange{background:#90623b}
+.chart-key i{background:#e8b454}.chart-key.orange i{background:#bd8242}
+.bar-group span,.signal-axis{color:#9f9283}
+.modal-backdrop{background:#090807bd}.modal p{color:#c7b9a7}.method-list span{background:#3b3023;color:#e8b454}
+.lang-switch button{color:#a99a87}.lang-switch button.active{color:#f3ede4}
+button:focus-visible{outline-color:#e8b454}
+.linechart line,.mini-chart line{stroke:#44392f}
+.linechart circle,.mini-chart circle{fill:#28221d}
+.linechart [stroke="#23835f"],.mini-chart [stroke="#23835f"]{stroke:#e8b454}
+.linechart [stroke="#ff9c59"],.mini-chart [stroke="#ff9c59"]{stroke:#bd8242}
+.linechart [stroke="#f0a970"],.mini-chart [stroke="#f0a970"]{stroke:#bd8242}
+.linechart [fill="#e4f2e6"],.mini-chart [fill="#e9f5e8"],.mini-chart [fill="#edf8ee"]{fill:#4a3823}
+.linechart [fill="#fff1e4"],.mini-chart [fill="#fff0e4"]{fill:#33271e}
+.chart-topline strong[style*="#23835f"],.chart-topline strong[style*="#d97546"]{color:#e8b454!important}
