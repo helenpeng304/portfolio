@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f2">
+  <meta name="description" content="离线记录餐前与餐后的感受和语音。">
+  <title>食刻 · 用餐感受记录</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◒</span><span data-i18n="brand">食刻</span></div>
+      <div class="header-actions">
+        <span class="status-pill" id="connection-status">记录保存在本机</span>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow" id="today-label"></p>
+        <h1><span data-i18n="heroLead">吃饭前后，</span><br><em data-i18n="heroAccent">听听自己的感受。</em></h1>
+        <p class="intro-copy" data-i18n="introCopy">点几下，或者说一小段。每次记录会带上时间，帮助你回看饮食与情绪的关系。</p>
+      </section>
+
+      <nav class="main-nav" aria-label="页面" data-i18n-aria="pageNav">
+        <button class="nav-button active" type="button" data-view="record" data-i18n="navRecord">开始记录</button>
+        <button class="nav-button" type="button" data-view="history"><span data-i18n="navHistory">我的记录</span> <span id="record-count">0</span></button>
+      </nav>
+
+      <section class="view active" id="record-view">
+        <div class="stage-head">
+          <div><p class="section-kicker" data-i18n="stepOne">01 / 选择时刻</p><h2 data-i18n="stageQuestion">现在是哪一步？</h2></div>
+        </div>
+        <div class="stage-grid" role="group" aria-label="记录时刻" data-i18n-aria="stageGroup">
+          <button class="stage-card active" type="button" data-stage="before"><span class="stage-icon">◯</span><strong data-i18n="stageBefore">吃饭前</strong><small data-i18n="stageBeforeHint">记录此刻状态</small></button>
+          <button class="stage-card" type="button" data-stage="after"><span class="stage-icon">◑</span><strong data-i18n="stageAfter">刚吃完</strong><small data-i18n="stageAfterHint">记录即时感受</small></button>
+          <button class="stage-card" type="button" data-stage="later"><span class="stage-icon">●</span><strong data-i18n="stageLater">约 1 小时后</strong><small data-i18n="stageLaterHint">看看身体变化</small></button>
+        </div>
+
+        <form id="entry-form">
+          <section class="form-card" id="meal-card">
+            <div class="card-title"><span class="step-number">02</span><div><h2 id="meal-title">这顿饭</h2><p id="meal-hint">简单写下准备吃什么，之后更容易对照。</p></div></div>
+            <div id="meal-picker-wrap" hidden><label for="meal-picker" data-i18n="whichMeal">对应哪一顿？</label><select id="meal-picker"></select></div>
+            <label for="meal-name"><span data-i18n="mealNameLabel">吃了什么 / 准备吃什么</span> <span data-i18n="optional">选填</span></label>
+            <input id="meal-name" name="meal-name" maxlength="100" autocomplete="off" placeholder="例如：辣味牛肉饭" data-i18n-placeholder="mealNamePlaceholder">
+          </section>
+
+          <section class="form-card" id="scales-card">
+            <div class="card-title"><span class="step-number">03</span><div><h2 data-i18n="scaleHeading">选最接近的感觉</h2><p data-i18n="scaleHint">凭第一感觉选，不用精确计算。</p></div></div>
+            <div id="scale-list"></div>
+          </section>
+
+          <section class="form-card voice-card">
+            <div class="card-title"><span class="step-number">04</span><div><h2 data-i18n="voiceHeading">想说的话</h2><p id="voice-prompt">现在发生了什么？为什么想吃这顿饭？</p></div></div>
+            <div class="recorder-row">
+              <button class="record-button" id="record-button" disabled type="button" aria-label="开始录音"><span class="record-dot"></span></button>
+              <div class="recorder-text"><strong id="recorder-title">点一下，录一段语音</strong><span id="recorder-detail">只在你点击后使用麦克风</span></div>
+              <span class="record-time" id="record-time" hidden>00:00</span>
+            </div>
+            <div class="voice-actions" id="voice-actions" hidden><audio id="audio-preview" controls></audio><button type="button" id="remove-audio" data-i18n="removeAudio">删除语音</button></div>
+            <label hidden class="file-action" for="audio-file" data-i18n="chooseAudio">也可以选择手机里的录音文件</label>
+            <input id="audio-file" disabled hidden type="file" accept="audio/*" capture>
+            <p class="voice-help" id="voice-help" data-i18n="voiceHelp">语音原文件保存在这台设备，只有你主动同步或导出才会离开设备。</p>
+            <label class="note-label" for="note"><span data-i18n="noteLabel">文字补充</span> <span data-i18n="optional">选填</span></label>
+            <textarea id="note" rows="2" maxlength="500" placeholder="不方便说话时，也可以在这里写几句" data-i18n-placeholder="notePlaceholder"></textarea>
+          </section>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="primary-button" type="submit" id="save-button" disabled>保存餐前记录</button>
+          <p class="save-hint" data-i18n="saveHint">可以跳过语音；记录离线保存，之后再同步。</p>
+        </form>
+      </section>
+
+      <section class="view" id="history-view" hidden>
+        <div class="stage-head"><div><p class="section-kicker" data-i18n="myData">我的数据</p><h2 data-i18n="historyHeading">每顿饭的前后变化</h2></div></div>
+        <p class="section-help" data-i18n="historyHelp">按用餐时间整理。评分是个人感受，不用于给食物贴“好”或“坏”的标签。</p>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+    </main>
+    <footer><span data-i18n="footerLead">食刻 · 个人观察工具</span> <span data-i18n="footerNote">仅展示关联线索，不作医学判断</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
