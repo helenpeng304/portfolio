@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlazaGroove — 舞步到灯光</title>
+  <meta name="description" content="上传舞蹈视频，识别舞步关键帧，并生成可调节的鞋底灯光脚本。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=14">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><filter id="shoe-dark-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1 1 1 0 -0.12" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in"/></filter></svg>
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="scene-background" aria-hidden="true"><img class="scene-frame scene-lift" src="./assets/shoe-lift.jpg" alt=""><img class="scene-frame scene-glow" src="./assets/shoe-glow.jpg" alt=""><canvas id="hero-light-flow"></canvas><div class="scene-shade"></div><div class="scene-grain"></div></div>
+
+  <header class="global-nav" aria-label="主导航">
+    <button class="wordmark" data-view="home" aria-label="PlazaGroove 首页"><span class="brand-orbit"><i></i></span><b>PlazaGroove</b></button>
+    <nav class="glass-nav liquid-glass">
+      <button class="nav-item active" data-view="home" data-zh="首页" data-en="Home">首页</button>
+      <button class="nav-item" data-view="studio" data-zh="工作台" data-en="Studio">工作台</button>
+      <button class="nav-item" data-view="playlist" data-zh="歌单" data-en="Playlist">歌单</button>
+      <button class="nav-item" data-view="history" data-zh="历史" data-en="History">历史</button>
+      <button class="nav-item" data-view="pipeline" data-zh="处理逻辑" data-en="Pipeline">处理逻辑</button>
+    </nav>
+    <div class="nav-actions"><button class="lang-btn liquid-glass" id="lang-toggle" aria-label="Switch to English">中 / EN</button><button class="login-btn liquid-glass" id="login-btn" data-zh="登录" data-en="Log in">登录</button></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="PlazaGroove home">
+        <span class="brand-orbit"><i></i></span>
+        <span><b>Plaza</b>Groove</span>
+      </a>
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-item active" data-view="studio"><span>✦</span><em data-zh="分析工作台" data-en="Motion Studio">分析工作台</em><small>STUDIO</small></button>
+        <button class="nav-item" data-view="playlist"><span>≡</span><em data-zh="舞蹈歌单" data-en="Dance Queue">舞蹈歌单</em><small>PLAYLIST</small></button>
+        <button class="nav-item" data-view="history"><span>◴</span><em data-zh="分析历史" data-en="Analysis History">分析历史</em><small>HISTORY</small></button>
+        <button class="nav-item" data-view="pipeline"><span>⌘</span><em data-zh="处理逻辑" data-en="Data Pipeline">处理逻辑</em><small>PIPELINE</small></button>
+      </nav>
+      <div class="privacy-note">
+        <span class="status-dot"></span>
+        <div><b data-zh="仅保留分析元数据" data-en="Metadata only">仅保留分析元数据</b><p data-zh="原始视频不会上传或长期保存" data-en="Raw videos stay on this device">原始视频不会上传或长期保存</p></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="app-view home-view" id="home-view" data-app-view="home">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-zh="群体律动 · 共享灯光" data-en="GROUP RHYTHM · SHARED LIGHT">群体律动 · 共享灯光</p>
+          <h1>PlazaGroove</h1>
+          <p class="hero-description" data-zh="感知社区广场舞的共同节奏，以共享灯光让每个人更轻松地融入舞蹈。" data-en="Shared light follows the rhythm of community dance, making it easier for everyone to join in.">感知社区广场舞的共同节奏，以共享灯光让每个人更轻松地融入舞蹈。</p>
+          <div class="hero-actions">
+            <button class="hero-primary" id="start-now"><span data-zh="开始体验" data-en="Start now">开始体验</span> <span>↗</span></button>
+            <button class="hero-secondary" id="discover-how" type="button" aria-haspopup="dialog" aria-controls="feature-film-dialog"><span data-zh="了解功能" data-en="Discover how">了解功能</span> <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="hero-status liquid-glass"><i></i><span>LIVE MOTION MAPPING</span><b>01 — 08</b></div>
+        <div class="scroll-cue"><span>EXPLORE</span><i></i></div>
+      </section>
+
+      <header class="topbar" id="workspace-topbar" hidden>
+        <div>
+          <p class="eyebrow">AI DANCE · LIGHT MAPPING</p>
+          <h1><span class="heading-main" data-zh="舞步分析工作台" data-en="Motion Analysis Studio">舞步分析工作台</span></h1>
+        </div>
+        <div class="top-actions">
+          <span class="project-status" id="project-status" data-zh="未保存的编辑" data-en="Unsaved edit">未保存的编辑</span>
+          <button class="ghost-btn" id="open-projects" data-zh="打开已编辑" data-en="Open projects">打开已编辑</button>
+          <button class="ghost-btn" id="save-project-as" data-zh="另存为" data-en="Save as">另存为</button>
+          <button class="ghost-btn save-project-btn" id="save-project" data-zh="保存" data-en="Save">保存</button>
+          <button class="ghost-btn" id="relink-video-button" hidden data-zh="关联原视频" data-en="Re-link video">关联原视频</button>
+          <label class="upload-btn" for="video-upload"><span data-zh="＋ 上传舞蹈视频" data-en="＋ Upload dance video">＋ 上传舞蹈视频</span><input id="video-upload" type="file" accept="video/mp4,video/webm,video/quicktime" hidden></label>
+          <input id="relink-video" type="file" accept="video/mp4,video/webm,video/quicktime" hidden>
+        </div>
+      </header>
+
+      <section class="studio-grid app-view" id="studio-view" data-app-view="studio" hidden>
+        <article class="panel video-panel">
+          <div class="panel-head">
+            <div><span class="index">01</span><b id="video-name">未导入视频</b><small data-zh="上传视频后开始分析" data-en="Upload to begin analysis">上传视频后开始分析</small></div>
+            <div class="analysis-state" id="analysis-state"><span data-zh="等待导入" data-en="Awaiting video">等待导入</span></div>
+          </div>
+          <div class="video-stage" id="video-stage">
+            <video id="video-player" playsinline></video>
+            <div class="stage-placeholder" id="stage-placeholder">
+              <label class="stage-upload" for="video-upload" data-zh="可以上传视频，或拖入视频于此" data-en="Upload a video or drag it here">可以上传视频，或拖入视频于此</label>
+            </div>
+            <div class="drop-hint" id="drop-hint" data-zh="拖入视频 / MP4 · WEBM" data-en="DROP VIDEO / MP4 · WEBM">拖入视频 / MP4 · WEBM</div>
+            <div class="analysis-overlay" id="analysis-overlay" hidden><div class="scan-line"></div><span>AI MOTION ANALYSIS</span><b id="analysis-progress">0%</b><i><em id="analysis-progress-bar"></em></i></div>
+            <div class="tracking-badge"><span data-zh="姿态追踪" data-en="POSE TRACKING">姿态追踪</span> <b data-zh="就绪" data-en="READY">就绪</b></div>
+          </div>
+          <div class="video-transport"><button id="stage-play" class="stage-play" aria-label="播放视频">▶</button><div class="transport-time"><strong id="current-time">00:24:00</strong><span>/</span><span id="total-time">00:36:00</span></div><input id="video-scrubber" type="range" min="0" max="36" step="0.01" value="24" aria-label="视频播放进度"><span class="transport-hint">SPACE · PLAY / PAUSE</span></div>
+        </article>
+
+        <article class="panel light-panel">
+          <div class="panel-head">
+            <div><span class="index">02</span><b data-zh="灯光响应" data-en="Light response">灯光响应</b><small>LIGHT RESPONSE</small></div>
+            <div class="mode-switch"><button class="active" data-mode="single" data-zh="单人" data-en="SOLO">单人</button><button data-mode="group" data-zh="多人" data-en="GROUP">多人</button></div>
+          </div>
+          <div class="light-visual" data-action="front" data-mode="single">
+            <canvas id="light-particles" aria-hidden="true"></canvas>
+            <div class="led-orbit" id="led-orbit"></div>
+            <img class="shoe-particle-art" src="./assets/particle-shoes-transparent.png" alt="白色粒子鞋，鞋外缘灯光随舞步变化">
+            <div id="motion-arrow" class="motion-arrow" aria-hidden="true">↑</div>
+            <div class="light-caption"><span>MODE 01</span><b>向前点地</b><small>中心爆闪 · 双向扩散</small></div>
+          </div>
+          <div class="signal-row"><span>R 255</span><span>G 000</span><span>B 000</span><i></i><b>700 ms</b></div>
+          <div class="effect-controls">
+            <label><span data-zh="控制方式" data-en="CONTROL">控制方式</span><select id="control-mode"><option value="ai" data-zh="AI 自动" data-en="AI auto">AI 自动</option><option value="manual" data-zh="手动调节" data-en="Manual">手动调节</option></select></label>
+            <label><span data-zh="主色" data-en="PRIMARY">主色</span><input id="primary-color" type="color" value="#ff4038"></label>
+            <label><span data-zh="亮度" data-en="BRIGHTNESS">亮度</span><input id="brightness" type="range" min="20" max="120" value="92"></label>
+            <label><span data-zh="光圈" data-en="RADIUS">光圈</span><input id="radius" type="range" min="70" max="150" value="100"></label>
+          </div>
+        </article>
+
+        <article class="panel inspector-panel" hidden aria-hidden="true"><div class="panel-head"><div><span class="index">03</span><b data-zh="媒体与识别参数" data-en="Media &amp; analysis">媒体与识别参数</b><small>MEDIA INSPECTOR</small></div></div><div class="inspector-content"><p class="inspector-eyebrow" data-zh="当前素材" data-en="CURRENT DANCE">当前素材</p><h2 id="inspector-filename">C1332.MP4 · 示例标注</h2><dl><div><dt data-zh="歌曲" data-en="TRACK">歌曲</dt><dd id="track-name">待识别</dd></div><div><dt data-zh="时长" data-en="DURATION">时长</dt><dd id="inspector-duration">00:36</dd></div><div><dt data-zh="画面" data-en="FRAME">画面</dt><dd id="inspector-resolution">待导入</dd></div><div><dt data-zh="舞步" data-en="EVENTS">舞步</dt><dd id="inspector-events">9 个关键帧</dd></div><div><dt data-zh="来源" data-en="SOURCE">来源</dt><dd id="inspector-source">人工标注示例</dd></div></dl><label class="track-name-edit"><span data-zh="手动添加歌曲名" data-en="Add track name">手动添加歌曲名</span><input id="track-title-input" type="text" placeholder="未接入自动歌曲识别" data-placeholder-zh="未接入自动歌曲识别" data-placeholder-en="Automatic song recognition unavailable" autocomplete="off"></label><p class="inspector-note" data-zh="视频仅在本机预览；未确认的歌曲信息不会自动生成。" data-en="Video stays on this device; unverified song details are not generated.">视频仅在本机预览；未确认的歌曲信息不会自动生成。</p></div></article>
+
+        <article class="panel timeline-panel">
+          <div class="panel-head timeline-head">
+            <div><span class="index">04</span><b data-zh="舞步与灯光轨道" data-en="Steps &amp; lights">舞步与灯光轨道</b><small>STEP & LIGHT TIMELINE</small></div>
+            <div class="transport"><button id="play-toggle" aria-label="播放">▶</button><span id="time-readout">00:24.00 / 00:36.00</span><button id="zoom-out" aria-label="缩小时间轴">−</button><button id="zoom-in" aria-label="放大时间轴">＋</button></div>
+          </div>
+          <div class="edit-toolbar liquid-glass">
+            <button id="nudge-left" title="向左移动关键帧">← <span>0.1s</span></button>
+            <select id="action-select" aria-label="关键帧动作"><option value="front" data-zh="向前点地" data-en="Forward tap">向前点地</option><option value="left" data-zh="向左点地" data-en="Left tap">向左点地</option><option value="right" data-zh="向右点地" data-en="Right tap">向右点地</option><option value="march" data-zh="原地踏步" data-en="March in place">原地踏步</option></select>
+            <button id="nudge-right" title="向右移动关键帧"><span>0.1s</span> →</button>
+            <i></i>
+            <button id="duplicate-keyframe" title="复制关键帧">⧉ <span data-zh="复制" data-en="Duplicate">复制</span></button>
+            <button id="delete-keyframe" class="danger" title="删除关键帧">⌫ <span data-zh="删除" data-en="Delete">删除</span></button>
+          </div>
+          <div class="ruler"><span>22s</span><span>24s</span><span>26s</span><span>28s</span><span>30s</span><span>32s</span><span>34s</span><span>36s</span></div>
+          <div class="timeline" id="timeline">
+            <div class="track-label"><b>AI</b><small data-zh="舞步识别" data-en="Steps">舞步识别</small></div>
+            <div class="track" id="keyframe-track"></div>
+            <div class="playhead" id="playhead" style="left:18%" role="slider" aria-label="时间轴播放头" tabindex="0"><i></i></div>
+          </div>
+          <div class="light-track-row"><div class="track-label"><b>LED</b><small data-zh="灯光响应" data-en="Light cues">灯光响应</small></div><div class="light-event-track" id="light-event-track"></div></div>
+          <div class="timeline-footer"><span class="edit-tip" data-zh="拖动关键帧调整时间 · 双击添加" data-en="Drag to move · Double-click to add">拖动关键帧调整时间 · 双击添加</span><span><i class="legend front"></i><span data-zh="向前点地" data-en="Forward tap">向前点地</span></span><span><i class="legend left"></i><span data-zh="向左点地" data-en="Left tap">向左点地</span></span><span><i class="legend right"></i><span data-zh="向右点地" data-en="Right tap">向右点地</span></span><span><i class="legend march"></i><span data-zh="原地踏步" data-en="March">原地踏步</span></span><button class="text-btn" id="add-keyframe" data-zh="＋ 添加关键帧" data-en="＋ Add keyframe">＋ 添加关键帧</button></div>
+        </article>
+      </section>
+
+      <section class="app-view library-view" data-app-view="playlist" hidden>
+        <div class="view-heading"><div><p class="eyebrow">SEQUENCED DANCE PLAYBACK</p><h2 data-zh="舞蹈歌单" data-en="Dance Playlist">舞蹈歌单</h2><p data-zh="像点歌一样排列已分析的视频，并连续输出灯光脚本。" data-en="Queue analyzed dances and play their lighting scripts continuously.">像点歌一样排列已分析的视频，并连续输出灯光脚本。</p></div><div class="playlist-heading-actions"><div class="play-mode-switch" role="group" aria-label="播放模式"><button class="active" data-play-mode="sequence" data-zh="顺序" data-en="In order">顺序</button><button data-play-mode="shuffle" data-zh="随机" data-en="Shuffle">随机</button><button data-play-mode="favorites" data-zh="我喜欢" data-en="Favorites">我喜欢</button></div><button class="primary-action" id="play-all">▶ <span data-zh="播放歌单" data-en="Play playlist">播放歌单</span></button></div></div>
+        <div class="playlist-layout">
+          <article class="panel queue-panel"><div class="panel-head"><div><span class="index">01</span><b data-zh="播放队列" data-en="PLAY QUEUE">播放队列</b><small>拖动改变顺序</small></div><span class="queue-total" id="queue-total">2 段舞蹈 · 01:12</span></div><div class="queue-list" id="playlist-list"></div></article>
+          <article class="panel now-panel"><div class="panel-head"><div><span class="index">02</span><b data-zh="正在播放" data-en="NOW PLAYING">正在播放</b><small>灯光脚本串联预览</small></div></div><div class="now-visual"><video id="queue-video" class="queue-video" playsinline></video><div class="equalizer" aria-hidden="true"></div><div class="now-ring"><i></i><i></i><b>01</b></div><p id="now-title">C1332 · 单人镜面舞蹈</p><small id="now-meta">9 个关键帧 · 单人模式</small><div class="queue-progress"><span id="queue-current">00:00</span><input id="queue-scrubber" type="range" min="0" max="36" step="0.01" value="0" aria-label="歌单播放进度"><span id="queue-duration">00:36</span></div><div class="now-controls"><button id="queue-prev" aria-label="上一段">‹</button><button class="play-circle" id="queue-toggle" aria-label="播放或暂停">▶</button><button id="queue-next" aria-label="下一段">›</button></div><span class="queue-source-note" id="queue-source-note"></span></div></article>
+        </div>
+      </section>
+
+      <section class="app-view library-view" data-app-view="history" hidden>
+        <div class="view-heading"><div><p class="eyebrow">LOCAL ANALYSIS METADATA</p><h2 data-zh="分析历史" data-en="Analysis History">分析历史</h2><p data-zh="保留动作、参数和时间线；原视频关闭页面后自动释放。" data-en="Motion data and settings persist locally; raw video sources expire when the page closes.">保留动作、参数和时间线；原视频关闭页面后自动释放。</p></div><button class="ghost-btn" id="clear-history" data-zh="清除本机记录" data-en="Clear local history">清除本机记录</button></div>
+        <div class="stat-grid"><div><small>ANALYSES</small><b id="stat-analyses">02</b><span>本机记录</span></div><div><small>KEYFRAMES</small><b id="stat-keyframes">21</b><span>动作事件</span></div><div><small>AVG. CONFIDENCE</small><b>92%</b><span>混合模型</span></div><div><small>RAW STORAGE</small><b>0 MB</b><span>不保存原视频</span></div></div>
+        <article class="panel history-panel"><div class="history-toolbar"><span data-zh="最近分析" data-en="RECENT ANALYSES">最近分析</span><div><button class="chip active" data-filter="all" data-zh="全部" data-en="ALL">全部</button><button class="chip" data-filter="single" data-zh="单人" data-en="SOLO">单人</button><button class="chip" data-filter="group" data-zh="多人" data-en="GROUP">多人</button></div></div><div class="history-table" id="history-table"></div></article>
+      </section>
+
+      <section class="app-view library-view" data-app-view="pipeline" hidden>
+        <div class="view-heading"><div><p class="eyebrow">FROM VIDEO TO BLE COMMAND</p><h2 data-zh="处理逻辑与数据模型" data-en="Pipeline & Data Model">处理逻辑与数据模型</h2><p data-zh="把舞步识别、同步判断与真实灯带模式连接起来。" data-en="Connect motion recognition, group mode and the real LED command set.">把舞步识别、同步判断与真实灯带模式连接起来。</p></div><button class="primary-action" id="export-script">⇩ <span data-zh="导出灯光脚本" data-en="Export light script">导出灯光脚本</span></button></div>
+        <div class="pipeline-flow">
+          <div class="pipe-node"><span>01</span><i>VIDEO</i><b>视频帧解析</b><small>本地对象 URL，不上传原片</small></div><em>→</em><div class="pipe-node"><span>02</span><i>POSE</i><b>脚部动作识别</b><small>方向、触地、节拍特征</small></div><em>→</em><div class="pipe-node"><span>03</span><i>CLASSIFY</i><b>四类舞步</b><small>关键帧 + 置信度</small></div><em>→</em><div class="pipe-node"><span>04</span><i>MODE</i><b>单人 / 多人</b><small>基础色 / 渐变色</small></div><em>→</em><div class="pipe-node active"><span>05</span><i>BLE</i><b>灯带指令 1–8</b><small>100 LEDs · 120 brightness</small></div>
+        </div>
+        <div class="data-layout">
+          <article class="panel map-panel"><div class="panel-head"><div><span class="index">01</span><b>ACTION → LIGHT MAP</b><small>来自现有 Arduino 程序</small></div></div><div class="mapping-grid" id="mapping-grid"></div></article>
+          <article class="panel database-panel"><div class="panel-head"><div><span class="index">02</span><b>ANALYSIS RECORD</b><small>UI 数据库示意</small></div><span class="local-badge">LOCAL METADATA</span></div><pre id="record-json"></pre><div class="retention-bar"><span><i></i>动作数据已保存</span><span><i></i>灯光参数已保存</span><span class="off"><i></i>原视频未保存</span></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title"><div class="project-dialog-head"><h2 id="project-dialog-title" data-zh="保存编辑项目" data-en="Save project">保存编辑项目</h2><button type="button" class="dialog-close" id="close-project-dialog" aria-label="关闭">×</button></div><form method="dialog" id="project-form"><p data-zh="关键帧和灯光设置保存在当前浏览器；原视频不会保存。" data-en="Keyframes and light settings are saved in this browser; the raw video is not stored.">关键帧和灯光设置保存在当前浏览器；原视频不会保存。</p><label class="project-name-label"><span data-zh="项目名称" data-en="Project name">项目名称</span><input id="project-name" type="text" maxlength="80" required></label><div class="project-dialog-actions"><button type="button" class="ghost-btn" id="cancel-project-save" data-zh="取消" data-en="Cancel">取消</button><button type="submit" class="upload-btn" data-zh="保存项目" data-en="Save project">保存项目</button></div></form><div class="project-library" id="project-library" hidden><p data-zh="选择本浏览器保存的项目继续编辑；原视频需重新关联才能播放。" data-en="Open a project saved in this browser; re-link the original video to play it.">选择本浏览器保存的项目继续编辑；原视频需重新关联才能播放。</p><div id="project-list"></div></div></dialog>
+  <dialog class="project-dialog feature-film-dialog" id="feature-film-dialog" aria-labelledby="feature-film-title">
+    <div class="project-dialog-head">
+      <h2 id="feature-film-title" data-zh="PlazaGroove 功能演示" data-en="PlazaGroove feature film">PlazaGroove 功能演示</h2>
+      <form method="dialog"><button class="dialog-close" type="submit" data-zh="关闭" data-en="Close">关闭</button></form>
+    </div>
+    <video id="feature-film" controls playsinline preload="none">
+      <source src="./assets/plazagroove-feature-film.mp4" type="video/mp4">
+    </video>
+    <a class="feature-film-link" href="./assets/plazagroove-feature-film.mp4" target="_blank" rel="noopener" data-zh="在新标签页打开视频" data-en="Open video in a new tab">在新标签页打开视频</a>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js?v=14"></script>
+  <script src="./studio-features.js?v=13"></script>
+</body>
+</html>
